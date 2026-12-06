@@ -31,7 +31,7 @@ export default function Exp3PollingManual() {
     <div className="page">
       <h2>3d. Okresowe pobieranie danych (polling)</h2>
 
-      <p><strong>Interwał:</strong> 10 sekund</p>
+      <p><strong>Interwał:</strong> 15 sekund</p>
 
       {data ? (
         <>
