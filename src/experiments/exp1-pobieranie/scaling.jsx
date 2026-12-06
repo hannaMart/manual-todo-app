@@ -14,7 +14,7 @@ function TodoCard({ index }) {
 
   return (
     <div>
-      Component #{index} — Todos: {todos.length}
+      Komponent {index} — Liczba zadań: {todos.length}
     </div>
   );
 }

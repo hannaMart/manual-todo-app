@@ -1,16 +1,16 @@
+
 import { useEffect, useState } from "react";
 import { fakeFetchPb6Todos } from "../../../fakeServer/fakeAPI";
 
-// Component A — полный список задач
+// Komponent A
 function TodoList({ todos }) {
   return (
     <div>
-      <h3>Component A — Todo List</h3>
-
+      <h3>Komponent A - Lista zadań</h3>
       <ul>
         {todos.map((todo) => (
           <li key={todo.id}>
-            {todo.title} — {todo.completed ? "Done" : "Active"}
+            {todo.title} — {todo.completed ? "Completed" : "Active"}
           </li>
         ))}
       </ul>
@@ -18,33 +18,35 @@ function TodoList({ todos }) {
   );
 }
 
-// Component B — общее количество задач
+// Komponent B
 function TodoTotal({ todos }) {
   return (
     <div>
-      <h3>Component B — Total</h3>
-
-      <p>Total todos: {todos.length}</p>
+      <h3>Komponent B — Liczba zadań</h3>
+      <p>Łączna liczba zadań: {todos.length}</p>
     </div>
   );
 }
 
-// Component C — статистика задач
+// Komponent C
 function TodoStats({ todos }) {
-  const completed = todos.filter((todo) => todo.completed).length;
-  const active = todos.filter((todo) => !todo.completed).length;
+  const completed = todos.filter(
+    (todo) => todo.completed
+  ).length;
 
+  const active = todos.filter(
+    (todo) => !todo.completed
+  ).length;
   return (
     <div>
-      <h3>Component C — Statistics</h3>
-
+      <h3>Komponent C - Statystyka zadań</h3>
       <p>Completed: {completed}</p>
       <p>Active: {active}</p>
     </div>
   );
 }
 
-// Родительский компонент
+
 export default function RepresentationsProps() {
   const [todos, setTodos] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -63,13 +65,12 @@ export default function RepresentationsProps() {
       });
   }, []);
 
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>Error: {error}</p>;
+  if (loading) return <p>Ładowanie...</p>;
+  if (error) return <p>Błąd: {error}</p>;
 
   return (
     <div>
-      <h2>PB6b — Representations (Manual / Props)</h2>
-
+      <h2>PB6 - Różne prezentacje wspólnych danych (Props)</h2>
       <TodoList todos={todos} />
       <TodoTotal todos={todos} />
       <TodoStats todos={todos} />

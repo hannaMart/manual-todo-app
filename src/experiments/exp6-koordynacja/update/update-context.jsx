@@ -11,10 +11,10 @@ import {
   resetPb6Todos,
 } from "../../../fakeServer/fakeAPI";
 
-// Общий контекст
+// Context
 const TodosContext = createContext(null);
 
-// Provider — загрузка, хранение и обновление server-state
+// Provider
 function TodosProvider({ children }) {
   const [todos, setTodos] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -36,7 +36,7 @@ function TodosProvider({ children }) {
       });
   }, []);
 
-  // Серверная операция и последующая синхронизация
+
   async function handleAdd(title) {
     setUpdating(true);
     setError(null);
@@ -69,7 +69,7 @@ function TodosProvider({ children }) {
   );
 }
 
-// Component A — добавление задачи
+// Component A
 function TodoAdd() {
   const { handleAdd, updating } = useContext(TodosContext);
 
@@ -89,14 +89,14 @@ function TodoAdd() {
 
   return (
     <div>
-      <h3>Component A — Add Todo</h3>
+      <h3>Komponent A - Dodaj Todo</h3>
 
       <form onSubmit={handleSubmit}>
         <input
           type="text"
           value={title}
           onChange={(event) => setTitle(event.target.value)}
-          placeholder="New todo"
+          placeholder="Nowe todo"
           disabled={updating}
         />
 
@@ -104,25 +104,25 @@ function TodoAdd() {
           type="submit"
           disabled={updating || !title.trim()}
         >
-          {updating ? "Updating..." : "Add Todo"}
+          {updating ? "Updating..." : "Dodaj Todo"}
         </button>
       </form>
     </div>
   );
 }
 
-// Component B — полный список задач
+
 function TodoList() {
   const { todos } = useContext(TodosContext);
 
   return (
     <div>
-      <h3>Component B — Todo List</h3>
+      <h3>Komponent B - Lista zadań</h3>
 
       <ul>
         {todos.map((todo) => (
           <li key={todo.id}>
-            {todo.title} — {todo.completed ? "Done" : "Active"}
+            {todo.title} — {todo.completed ? "Completed" : "Active"}
           </li>
         ))}
       </ul>
@@ -130,7 +130,7 @@ function TodoList() {
   );
 }
 
-// Component C — количество и статистика
+// Component C
 function TodoStats() {
   const { todos } = useContext(TodosContext);
 
@@ -144,16 +144,16 @@ function TodoStats() {
 
   return (
     <div>
-      <h3>Component C — Statistics</h3>
+      <h3>Komponent C - Statystyka</h3>
 
-      <p>Total todos: {todos.length}</p>
+      <p>Wspólnie todos: {todos.length}</p>
       <p>Completed: {completed}</p>
       <p>Active: {active}</p>
     </div>
   );
 }
 
-// Содержимое страницы
+
 function UpdateContent() {
   const { loading, error } = useContext(TodosContext);
 
@@ -161,20 +161,16 @@ function UpdateContent() {
 
   return (
     <div>
-      <h2>PB6c — Update (Manual / Context API)</h2>
-
+      <h2>PB6 — Update (Context API)</h2>
       {error && <p>Error: {error}</p>}
-
       <TodoAdd />
-
       <TodoList />
-
       <TodoStats />
     </div>
   );
 }
 
-// Главный компонент эксперимента
+
 export default function UpdateContext() {
   return (
     <TodosProvider>

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { fakeFetchPb6Todos } from "../../../fakeServer/fakeAPI";
 
-// Дочерний компонент
+//Child component
 function TodoList({ title, todos }) {
   return (
     <div>
@@ -10,7 +10,7 @@ function TodoList({ title, todos }) {
       <ul>
         {todos.map((todo) => (
           <li key={todo.id}>
-            {todo.title} — {todo.completed ? "Done" : "Active"}
+            {todo.title} — {todo.completed ? "Completed" : "Active"}
           </li>
         ))}
       </ul>
@@ -18,7 +18,7 @@ function TodoList({ title, todos }) {
   );
 }
 
-// Родительский компонент
+// Parent component
 export default function SharedProps() {
   const [todos, setTodos] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -42,10 +42,10 @@ export default function SharedProps() {
 
   return (
     <div>
-      <h2>PB6a — Shared (Manual / Props)</h2>
+      <h2>PB6 — Współdzielenie danych (Props)</h2>
 
-      <TodoList title="Component A" todos={todos} />
-      <TodoList title="Component B" todos={todos} />
+      <TodoList title="Komponent A" todos={todos} />
+      <TodoList title="Komponent B" todos={todos} />
     </div>
   );
 }

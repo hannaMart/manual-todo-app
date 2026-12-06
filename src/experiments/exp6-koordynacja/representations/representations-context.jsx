@@ -1,16 +1,11 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
 
+import { createContext, useContext, useEffect, useState } from "react";
 import { fakeFetchPb6Todos } from "../../../fakeServer/fakeAPI";
 
-// Общий контекст
+// Wspólny kontekst
 const TodosContext = createContext(null);
 
-// Provider загружает и хранит серверные данные
+// Provider pobiera i przechowuje wspólne dane
 function TodosProvider({ children }) {
   const [todos, setTodos] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -36,18 +31,17 @@ function TodosProvider({ children }) {
   );
 }
 
-// Component A — полный список задач
+// Komponent A - lista zadań
 function TodoList() {
   const { todos } = useContext(TodosContext);
 
   return (
     <div>
-      <h3>Component A — Todo List</h3>
-
+      <h3>Komponent A - Lista zadań</h3>
       <ul>
         {todos.map((todo) => (
           <li key={todo.id}>
-            {todo.title} — {todo.completed ? "Done" : "Active"}
+            {todo.title} — {todo.completed ? "Completed" : "Active"}
           </li>
         ))}
       </ul>
@@ -55,47 +49,47 @@ function TodoList() {
   );
 }
 
-// Component B — общее количество задач
+// Komponent B - liczba zadań
 function TodoTotal() {
   const { todos } = useContext(TodosContext);
-
   return (
     <div>
-      <h3>Component B — Total</h3>
-
-      <p>Total todos: {todos.length}</p>
+      <h3>Komponent B - Liczba zadań</h3>
+      <p>Łączna liczba zadań: {todos.length}</p>
     </div>
   );
 }
 
-// Component C — статистика задач
+// Komponent C - statystyka zadań
 function TodoStats() {
   const { todos } = useContext(TodosContext);
 
-  const completed = todos.filter((todo) => todo.completed).length;
-  const active = todos.filter((todo) => !todo.completed).length;
+  const completed = todos.filter(
+    (todo) => todo.completed
+  ).length;
+
+  const active = todos.filter(
+    (todo) => !todo.completed
+  ).length;
 
   return (
     <div>
-      <h3>Component C — Statistics</h3>
-
+      <h3>Komponent C — Statystyka zadań</h3>
       <p>Completed: {completed}</p>
       <p>Active: {active}</p>
     </div>
   );
 }
 
-// Содержимое страницы — находится внутри Provider
+// Zawartoć strony kozystająca ze wspólnego kontekstu
 function RepresentationsContent() {
   const { loading, error } = useContext(TodosContext);
 
-  if (loading) return <p>Loading...</p>;
-  if (error) return <p>Error: {error}</p>;
-
+  if (loading) return <p>Ładowanie...</p>;
+  if (error) return <p>Błąd: {error}</p>;
   return (
     <div>
-      <h2>PB6b — Representations (Manual / Context API)</h2>
-
+      <h2>PB6 - Różne prezentacje wspólnych danych (Context API)</h2>
       <TodoList />
       <TodoTotal />
       <TodoStats />
@@ -103,7 +97,7 @@ function RepresentationsContent() {
   );
 }
 
-// Главный компонент эксперимента
+
 export default function RepresentationsContext() {
   return (
     <TodosProvider>

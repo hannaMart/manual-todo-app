@@ -7,7 +7,7 @@ const TODOS_URL = "https://jsonplaceholder.typicode.com/todos";
 function TodoCard({ index, todos }) {
   return (
     <div>
-      Komponent #{index} — Liczba zadań: {todos.length}
+      Komponent {index} — Liczba zadań: {todos.length}
     </div>
   );
 }
@@ -33,7 +33,7 @@ export default function Exp1ScalingShared() {
   return (
     <div className="exp1">
       <h2 className="exp1__title">
-        Scaling Shared — wspólne pobieranie danych (props)
+        Wspólne pobieranie danych (props)
       </h2>
 
       {loading && <p>Ładowanie danych...</p>}

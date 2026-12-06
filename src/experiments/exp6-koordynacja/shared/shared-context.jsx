@@ -7,10 +7,10 @@ import {
 
 import { fakeFetchPb6Todos } from "../../../fakeServer/fakeAPI";
 
-// Создаём общий контекст
+
 const TodosContext = createContext(null);
 
-// Provider загружает и хранит серверные данные
+// Provider
 function TodosProvider({ children }) {
   const [todos, setTodos] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -36,7 +36,7 @@ function TodosProvider({ children }) {
   );
 }
 
-// Дочерний компонент получает данные из Context
+// Childs gets data from Context
 function TodoList({ title }) {
   const { todos, loading, error } = useContext(TodosContext);
 
@@ -50,7 +50,7 @@ function TodoList({ title }) {
       <ul>
         {todos.map((todo) => (
           <li key={todo.id}>
-            {todo.title} — {todo.completed ? "Done" : "Active"}
+            {todo.title} — {todo.completed ? "Completed" : "Active"}
           </li>
         ))}
       </ul>
@@ -58,15 +58,14 @@ function TodoList({ title }) {
   );
 }
 
-// Главный компонент эксперимента
 export default function SharedContext() {
   return (
     <div>
-      <h2>PB6a — Shared (Manual / Context API)</h2>
+      <h2>PB6 — Współdzielenie danych (Context API)</h2>
 
       <TodosProvider>
-        <TodoList title="Component A" />
-        <TodoList title="Component B" />
+        <TodoList title="Komponent A" />
+        <TodoList title="Komponent B" />
       </TodosProvider>
     </div>
   );

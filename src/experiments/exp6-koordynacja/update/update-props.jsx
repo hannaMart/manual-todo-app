@@ -6,7 +6,7 @@ import {
   resetPb6Todos,
 } from "../../../fakeServer/fakeAPI";
 
-// Component A — добавление задачи
+// Component A
 function TodoAdd({ onAdd, updating }) {
   const [title, setTitle] = useState("");
 
@@ -22,7 +22,7 @@ function TodoAdd({ onAdd, updating }) {
 
   return (
     <div>
-      <h3>Component A — Add Todo</h3>
+      <h3>Komponent A - Dodaj Todo</h3>
 
       <form onSubmit={handleSubmit}>
         <input
@@ -34,23 +34,23 @@ function TodoAdd({ onAdd, updating }) {
         />
 
         <button type="submit" disabled={updating || !title.trim()}>
-          {updating ? "Updating..." : "Add Todo"}
+          {updating ? "Updating..." : "Dodaj Todo"}
         </button>
       </form>
     </div>
   );
 }
 
-// Component B — полный список задач
+// Component B
 function TodoList({ todos }) {
   return (
     <div>
-      <h3>Component B — Todo List</h3>
+      <h3>Komponent B - Lista zadań</h3>
 
       <ul>
         {todos.map((todo) => (
           <li key={todo.id}>
-            {todo.title} — {todo.completed ? "Done" : "Active"}
+            {todo.title} — {todo.completed ? "Completed" : "Active"}
           </li>
         ))}
       </ul>
@@ -58,7 +58,7 @@ function TodoList({ todos }) {
   );
 }
 
-// Component C — количество и статистика
+// Component C
 function TodoStats({ todos }) {
   const completed = todos.filter(
     (todo) => todo.completed
@@ -70,16 +70,16 @@ function TodoStats({ todos }) {
 
   return (
     <div>
-      <h3>Component C — Statistics</h3>
+      <h3>Komponent C - Statystyka</h3>
 
-      <p>Total todos: {todos.length}</p>
+      <p>Wspólnie todos: {todos.length}</p>
       <p>Completed: {completed}</p>
       <p>Active: {active}</p>
     </div>
   );
 }
 
-// Родительский компонент — общее состояние
+
 export default function UpdateProps() {
   const [todos, setTodos] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -121,14 +121,10 @@ export default function UpdateProps() {
 
   return (
     <div>
-      <h2>PB6c — Update (Manual / Props)</h2>
-
+      <h2>PB6 - Update (Props)</h2>
       {error && <p>Error: {error}</p>}
-
       <TodoAdd onAdd={handleAdd} updating={updating} />
-
       <TodoList todos={todos} />
-
       <TodoStats todos={todos} />
     </div>
   );
