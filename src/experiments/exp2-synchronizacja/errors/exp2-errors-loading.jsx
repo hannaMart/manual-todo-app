@@ -84,12 +84,12 @@ export default function Exp2ErrorsLoading() {
     <div className="page">
       <h2>Kontrola stanu ładowania</h2>
 
-      {/* <p>
+{/* <p>
         W Manual celowo pominięto wybrane zmiany statusu,
         aby sprawdzić ich wpływ na wyświetlanie stanu ładowania.
-      </p> */}
+      </p>  */}
 
-      {/* <hr />
+   <hr />
 
       <h3>1. Loading pozostaje po zakończeniu pobierania</h3>
 
@@ -121,7 +121,7 @@ export default function Exp2ErrorsLoading() {
         </ul>
       )}
 
-      <hr /> */}
+      <hr /> 
 
       <h3>2. Brak loading podczas ponownego pobierania</h3>
 
