@@ -66,9 +66,7 @@ export default function BackgroundVisibility() {
 
   return (
     <div className="page">
-      <h2>Background — Visibility</h2>
-
-      <p>Dane są aktualizowane po powrocie do karty przeglądarki.</p>
+      <h2>Aktualizacja danych w tle</h2>
 
       <div className="card">
         <div>
@@ -76,7 +74,7 @@ export default function BackgroundVisibility() {
         </div>
 
         <div>
-          <b>Dane:</b> {todos ? `${todos.length} zadań` : "—"}
+          <b>Liczba zadań:</b> {todos ? `${todos.length}` : "—"}
         </div>
 
         <div>

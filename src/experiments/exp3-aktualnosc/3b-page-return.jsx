@@ -66,7 +66,7 @@ export default function Exp3bStaleTimeManual() {
           <li key={t.id}>{t.title}</li>
         ))}
       </ul>
-      <Link to="/exp3">← Powrót</Link>
+      <Link to="/exp3">←Wróć</Link>
     </div>
   );
 }

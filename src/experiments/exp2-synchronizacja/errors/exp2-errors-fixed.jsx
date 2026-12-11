@@ -27,7 +27,7 @@ export default function Exp2Errors() {
 
   return (
     <div className="page">
-      <h2>Errors / retry (fixed)</h2>
+      <h2>Obsługa błędu – z czyszczeniem</h2>
 
       <label>
         <input
@@ -39,7 +39,7 @@ export default function Exp2Errors() {
       </label>
       <br />
       <button onClick={handleFetch} disabled={status === "loading"}>
-        Fetch
+        Pobierz
       </button>
 
       {status === "loading" && <div>Loading…</div>}
@@ -47,7 +47,7 @@ export default function Exp2Errors() {
       {status === "error" && (
         <div>
           <div style={{ color: "red" }}>Błąd: {errorMsg}</div>
-          <button onClick={handleFetch}>Retry</button>
+          <button onClick={handleFetch}>Ponów</button>
         </div>
       )}
 
